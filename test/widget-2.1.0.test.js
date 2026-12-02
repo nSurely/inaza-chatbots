@@ -1,5 +1,5 @@
-// Tests for bots/2.0.8 — the `customer` option.
-// Run: node test/widget-2.0.8.test.js
+// Tests for bots/2.1.0 — the `customer` option.
+// Run: node test/widget-2.1.0.test.js
 //
 //   (C1) buildCustomerMetadata keeps name / organization / organizationId only,
 //        trims, caps at 200 characters, and returns null when nothing is left
@@ -13,7 +13,7 @@ const assert = require("assert");
 // Input is the repo's own source-controlled chatbot.js — never external data.
 function loadChatbotClass() {
   const src = fs
-    .readFileSync(path.join(__dirname, "..", "bots", "2.0.8", "chatbot.js"), "utf8")
+    .readFileSync(path.join(__dirname, "..", "bots", "2.1.0", "chatbot.js"), "utf8")
     .replace(/export default[^\n]*\n?/, "");
   const noop = () => {};
   const node = () => ({ style: {}, classList: { add: noop, remove: noop }, appendChild: noop, setAttribute: noop });
@@ -83,7 +83,7 @@ test("(C3) no metadata key when the option is not set", async () => {
 });
 
 test("(C2b) the first-message path sends the same metadata", () => {
-  const src = fs.readFileSync(path.join(__dirname, "..", "bots", "2.0.8", "chatbot.js"), "utf8");
+  const src = fs.readFileSync(path.join(__dirname, "..", "bots", "2.1.0", "chatbot.js"), "utf8");
   assert.strictEqual((src.match(/metadata: this\.customerMetadata/g) || []).length, 3, "all three start_chat bodies");
   assert.strictEqual((src.match(/\/start_chat`/g) || []).length, 3, "no fourth start_chat call site");
 });
