@@ -1,7 +1,7 @@
 // inaza-chatbots v2.0.0 — combined bundle (V1 base + V2 proactive/SSE/multimodal patch)
 // Auto-composed from bots/1.18.0/chatbot.js + decoder-agent-api V2 patch.
 //
-// 2.0.8 — `customer` init option ({ name, organization, organizationId }). The host
+// 2.1.0 — `customer` init option ({ name, organization, organizationId }). The host
 // page says who is chatting; the widget sends it as start_chat `metadata.customer`
 // so operators see it on the session and in the sessions export. It is not sent to
 // the assistant. Everything else is byte-identical to 2.0.7.
