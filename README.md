@@ -7,6 +7,10 @@ Public repo for the client-side chat widget, served to client sites via jsDelivr
 - **V2 (`bots/2.0.x`) is the production line.** It is the V1 base plus SSE real-time delivery,
   proactive messages, multimodal (image) rendering, and sub-agent task indicators. All new work
   lands here.
+  - `2.0.8` — `customer` init option: `customer: { name, organization, organizationId }`. The
+    widget sends it as `metadata.customer` on `start_chat` (strings only, at most 200 characters
+    each, other keys dropped). The operator console shows it on the session and the sessions export
+    has a column per field. It is never sent to the assistant. Otherwise identical to `2.0.7`.
   - `2.0.7` — per-agent availability hours. Reads `GET /api/v1/chat/{agent}/availability`, renders
     a closed-hours notice or an ai_only banner, refuses to open the composer when the server
     returns 503 with an AvailabilityStatus body, and re-checks hours once a minute while the panel
@@ -20,7 +24,7 @@ Public repo for the client-side chat widget, served to client sites via jsDelivr
     required pre-chat gate.
   - `2.0.1` — first production V2 pin (full V1 parity + close/reopen session-state reset).
 - **V1 (`bots/1.x`) is at `1.19.0`.** `1.18.1` was intended as the freeze point but `1.19.0` added
-  availability hours before the same work was ported to `2.x`. Prefer `2.0.7+` for new embeds.
+  availability hours before the same work was ported to `2.x`. Prefer `2.0.8+` for new embeds.
 
 ## Embedding
 
