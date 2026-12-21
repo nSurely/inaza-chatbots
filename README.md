@@ -7,6 +7,12 @@ Public repo for the client-side chat widget, served to client sites via jsDelivr
 - **V2 (`bots/2.0.x`) is the production line.** It is the V1 base plus SSE real-time delivery,
   proactive messages, multimodal (image) rendering, and sub-agent task indicators. All new work
   lands here.
+  - `2.2.0` — chat identity and customer presence (minor bump: nothing changes for a chatbot
+    with no identity set). Shows a small name above replies: the operator's first name (only when
+    the chatbot turns it on in the console) or the assistant's name; uses the chatbot's assistant
+    image as the reply avatar when `style.chatAvatar` is not set. While a person has taken over,
+    reports typing and window focus to `POST /api/v1/chat/sessions/{id}/presence` (at most one
+    request every 3 s). Needs decoder-agent-api with `visitor_identity`.
   - `2.1.0` — `customer` init option (minor bump: a new option, nothing changes for existing embeds): `customer: { name, organization, organizationId }`. The
     widget sends it as `metadata.customer` on `start_chat` (strings only, at most 200 characters
     each, other keys dropped). The operator console shows it on the session and the sessions export
